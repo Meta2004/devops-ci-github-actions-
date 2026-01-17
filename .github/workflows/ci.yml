@@ -1,0 +1,24 @@
+name: CI Docker Build
+
+# Déclenchement sur push
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1️⃣ Récupérer le code
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      # 2️⃣ Lister les fichiers
+      - name: Lister les fichiers
+        run: ls -la
+
+      # 3️⃣ Construire l'image Docker
+      - name: Build Docker image
+        run: docker build -t devops-ci-html .
